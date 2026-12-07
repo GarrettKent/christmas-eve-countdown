@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No peeking</title>
+    <meta name="description" content="Opens at 11:00 AM on Christmas Eve. No peeking.">
+    <meta name="robots" content="noindex">
+    <meta property="og:title" content="No peeking">
+    <meta property="og:description" content="Opens at 11:00 AM on Christmas Eve.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://garrettkent.github.io/christmas-eve-countdown/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0c2a21">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Barlow:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="phase-waiting">
+
+    <div class="mystery" id="mystery">
+        <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+        <svg class="lights" id="lights" aria-hidden="true"></svg>
+
+        <header class="topbar">
+            <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">
+                <span class="sound-icon" aria-hidden="true">🔔</span>
+                <span class="sound-label">Sound on</span>
+            </button>
+        </header>
+
+        <main class="scene">
+
+            <section class="pitch">
+                <h1 class="headline">
+                    No <span class="headline-marked">peeking,<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 3, 70 17, 108 9 S 180 4, 214 11 S 270 15, 296 6"/></svg></span>
+                    <span class="recipient-name">Mom</span>.
+                </h1>
+                <p class="lede">Your present opens at 11:00 AM on Christmas Eve. You can shake it and you can guess. That&rsquo;s all you get.</p>
+
+                <div class="clock" id="clock" role="timer" aria-label="Time until the present opens">
+                    <div class="unit">
+                        <div class="value" id="dayValue"><span>00</span></div>
+                        <div class="label">Days</div>
+                    </div>
+                    <div class="colon" aria-hidden="true">:</div>
+                    <div class="unit">
+                        <div class="value" id="hourValue"><span>00</span></div>
+                        <div class="label">Hours</div>
+                    </div>
+                    <div class="colon" aria-hidden="true">:</div>
+                    <div class="unit">
+                        <div class="value" id="minuteValue"><span>00</span></div>
+                        <div class="label">Minutes</div>
+                    </div>
+                    <div class="colon" aria-hidden="true">:</div>
+                    <div class="unit">
+                        <div class="value" id="secondValue"><span>00</span></div>
+                        <div class="label">Seconds</div>
+                    </div>
+                </div>
+
+                <p class="unlock-note">opens Thursday, Dec 24 at 11:00 AM Central</p>
+            </section>
+
+            <section class="present-area" aria-label="Your present">
+                <div class="ready-copy" id="readyCopy" hidden>
+                    <p class="ready-note" id="readyNote">it&rsquo;s 11:00!</p>
+                    <h2 class="ready-headline">Okay, <span class="recipient-name">Mom</span>. Open it.</h2>
+                </div>
+
+                <div class="present" id="present">
+                    <div class="present-glow" aria-hidden="true"></div>
+                    <div class="present-rays" aria-hidden="true"></div>
+
+                    <button class="present-button" id="presentButton" type="button" aria-label="Shake the box">
+                        <svg class="box" viewBox="0 0 400 430" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="paperBody" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#c9163a"/>
+                                    <stop offset="0.55" stop-color="#a50f2c"/>
+                                    <stop offset="1" stop-color="#6f081c"/>
+                                </linearGradient>
+                                <linearGradient id="paperLid" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#dc2247"/>
+                                    <stop offset="1" stop-color="#8c0c24"/>
+                                </linearGradient>
+                                <linearGradient id="ribbonGold" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0" stop-color="#b98512"/>
+                                    <stop offset="0.3" stop-color="#ffe08a"/>
+                                    <stop offset="0.6" stop-color="#f5bd2e"/>
+                                    <stop offset="1" stop-color="#a87610"/>
+                                </linearGradient>
+                                <linearGradient id="bowGold" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#ffe9a3"/>
+                                    <stop offset="0.5" stop-color="#f5bd2e"/>
+                                    <stop offset="1" stop-color="#b07c10"/>
+                                </linearGradient>
+                                <pattern id="paperDots" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                                    <circle cx="11" cy="11" r="4.2" fill="#fff" opacity="0.2"/>
+                                    <circle cx="33" cy="33" r="4.2" fill="#fff" opacity="0.2"/>
+                                </pattern>
+                            </defs>
+
+                            <ellipse class="box-shadow" cx="200" cy="408" rx="156" ry="14"/>
+
+                            <g class="box-body">
+                                <rect x="62" y="196" width="276" height="204" rx="10" fill="url(#paperBody)"/>
+                                <rect x="62" y="196" width="276" height="204" rx="10" fill="url(#paperDots)"/>
+                                <rect x="62" y="196" width="276" height="30" fill="#000" opacity="0.24"/>
+                                <rect x="176" y="196" width="48" height="204" fill="url(#ribbonGold)"/>
+                                <rect x="62" y="196" width="18" height="204" rx="9" fill="#fff" opacity="0.06"/>
+
+                                <g class="padlock">
+                                    <path class="padlock-shackle" d="M186 292 v-12 a14 14 0 0 1 28 0 v12" fill="none" stroke="#f5d27a" stroke-width="6" stroke-linecap="round"/>
+                                    <rect x="176" y="290" width="48" height="40" rx="8" fill="#1d150c" stroke="#f5d27a" stroke-width="3"/>
+                                    <circle cx="200" cy="306" r="5" fill="#f5d27a"/>
+                                    <rect x="197.5" y="308" width="5" height="12" rx="2" fill="#f5d27a"/>
+                                </g>
+                            </g>
+
+                            <g class="box-lid">
+                                <rect x="44" y="146" width="312" height="62" rx="9" fill="url(#paperLid)"/>
+                                <rect x="44" y="146" width="312" height="62" rx="9" fill="url(#paperDots)"/>
+                                <rect x="44" y="146" width="312" height="10" rx="5" fill="#fff" opacity="0.12"/>
+                                <rect x="172" y="146" width="56" height="62" fill="url(#ribbonGold)"/>
+
+                                <g class="bow">
+                                    <path d="M196 152 C 176 172, 158 180, 146 200 L 166 196 L 172 208 C 182 188, 194 172, 204 154 Z" fill="#c9951a"/>
+                                    <path d="M204 152 C 224 172, 242 180, 254 200 L 234 196 L 228 208 C 218 188, 206 172, 196 154 Z" fill="#c9951a"/>
+                                    <path d="M200 146 C 156 86, 84 84, 96 124 C 104 152, 164 152, 200 146 Z" fill="url(#bowGold)"/>
+                                    <path d="M200 146 C 244 86, 316 84, 304 124 C 296 152, 236 152, 200 146 Z" fill="url(#bowGold)"/>
+                                    <path d="M200 146 C 168 112, 124 108, 124 124 C 126 138, 170 144, 200 146 Z" fill="#8f640c" opacity="0.55"/>
+                                    <path d="M200 146 C 232 112, 276 108, 276 124 C 274 138, 230 144, 200 146 Z" fill="#8f640c" opacity="0.55"/>
+                                    <rect x="182" y="128" width="36" height="30" rx="10" fill="url(#bowGold)" stroke="#a87610" stroke-width="1.5"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </button>
+
+                    <div class="tag" aria-hidden="true">
+                        <span class="tag-hole"></span>
+                        <span class="tag-to">To: <span class="recipient-name">Mom</span></span>
+                        <span class="tag-rule">not till Christmas Eve</span>
+                    </div>
+
+                    <div class="stamp" id="stamp" aria-hidden="true">Nope</div>
+                    <div class="shake-bubble" id="shakeBubble" role="status" aria-live="polite"></div>
+                </div>
+
+                <p class="shake-hint" id="shakeHint">go ahead, shake it</p>
+
+                <button class="open-button" id="openButton" type="button" hidden>Open it</button>
+            </section>
+
+            <section class="guess" aria-labelledby="guessTitle">
+                <span class="guess-tape" aria-hidden="true"></span>
+                <span class="guess-sticker" id="elfFace" aria-hidden="true">🧝</span>
+
+                <div class="guess-head">
+                    <h2 class="guess-title" id="guessTitle">What do you think it is?</h2>
+                    <p class="guess-count" id="guessCount"></p>
+                </div>
+                <p class="guess-by">Jingles the elf is guarding the box. He&rsquo;ll answer.</p>
+
+                <div class="reply" id="bubble">
+                    <p class="reply-echo" id="bubbleEcho"></p>
+                    <p class="reply-text" id="bubbleText" aria-hidden="true"></p>
+                    <div class="reply-typing" id="bubbleTyping" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+                <p class="visually-hidden" id="bubbleLive" role="status" aria-live="polite"></p>
+
+                <form class="guess-form" id="guessForm" autocomplete="off">
+                    <label class="visually-hidden" for="guessInput">Type your guess</label>
+                    <input class="guess-input" id="guessInput" name="guess" type="text" maxlength="200" enterkeyhint="send" placeholder="A pony?">
+                    <button class="guess-submit" id="guessSubmit" type="submit">Guess</button>
+                </form>
+            </section>
+
+        </main>
+
+        <div class="finale" id="finale" aria-hidden="true">
+            <span class="finale-number" id="finaleNumber"></span>
+        </div>
+
+        <div class="preview-badge" id="previewBadge" hidden>Preview</div>
+    </div>
+
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="stage" id="stage" hidden></div>
+    <div class="gift-container" id="gift" hidden></div>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+    <script src="guesses.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

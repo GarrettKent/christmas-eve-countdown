@@ -1,0 +1,965 @@
+/*
+ * gift.css: the game countdown that Gift.mount() (gift.js) builds after the unwrapping.
+ *
+ * Fonts this file expects the host page to load (Google Fonts):
+ *   "Big Shoulders Display", weights 600 and 800 (matchup, clock, panel titles)
+ *   "Barlow", weights 400, 500 and 600 (everything else)
+ *   https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Barlow:wght@400;500;600&display=swap
+ *
+ * Every selector is scoped under .gift (the class Gift.mount() adds to its container) and every
+ * class and keyframe name is prefixed with "gift-", so nothing here touches the host page.
+ */
+
+.gift {
+    --navy: #06101f;
+    --gold: #ffc72c;
+    --royal: #1d428a;
+    --knicks-orange: #f58426;
+    --knicks-blue: #006bb4;
+    --ice: #dfe8f5;
+    --dim: rgba(223, 232, 245, 0.55);
+    --display: "Big Shoulders Display", sans-serif;
+    --body: "Barlow", sans-serif;
+    --gift-panel-bottom: 64px;
+
+    position: fixed;
+    inset: 0;
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    background: var(--navy);
+    color: var(--ice);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gift,
+.gift *,
+.gift *::before,
+.gift *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.gift[hidden],
+.gift [hidden] {
+    display: none !important;
+}
+
+.gift button {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.gift a:focus-visible,
+.gift button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* ---------- background: glow fallback + slideshow ---------- */
+
+.gift .gift-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--navy);
+    pointer-events: none;
+}
+
+.gift .gift-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    background:
+        radial-gradient(26% 34% at 72% 34%, rgba(255, 190, 60, 0.5) 0%, rgba(255, 180, 44, 0.14) 50%, transparent 100%),
+        radial-gradient(26% 34% at 88% 58%, rgba(245, 132, 38, 0.42) 0%, rgba(245, 132, 38, 0.1) 55%, transparent 100%),
+        radial-gradient(38% 46% at 24% 36%, rgba(0, 107, 180, 0.62) 0%, rgba(0, 107, 180, 0.16) 55%, transparent 100%),
+        radial-gradient(70% 70% at 50% 55%, rgba(29, 66, 138, 0.5) 0%, transparent 100%);
+    transition: opacity 2.4s ease-in-out;
+    animation: gift-glow 26s ease-in-out infinite alternate;
+}
+
+/* A faint centre-court ring, so the photo-less version still reads as a basketball page. */
+.gift .gift-backdrop::after {
+    content: "";
+    position: absolute;
+    top: 46%;
+    left: 76%;
+    width: clamp(260px, 44vw, 720px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(223, 232, 245, 0.11);
+    background:
+        radial-gradient(circle closest-side, transparent calc(36% - 1px), rgba(223, 232, 245, 0.09) 36%, transparent calc(36% + 1px)),
+        linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(223, 232, 245, 0.07) calc(50% - 0.5px), rgba(223, 232, 245, 0.07) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    transition: opacity 2.4s ease-in-out;
+}
+
+.gift.gift-has-slides .gift-backdrop::before,
+.gift.gift-has-slides .gift-backdrop::after {
+    opacity: 0;
+}
+
+.gift.gift-has-slides .gift-backdrop::before {
+    animation-play-state: paused;
+}
+
+@keyframes gift-glow {
+    from { transform: scale(1) translate(0, 0); }
+    to   { transform: scale(1.1) translate(-3%, 2%); }
+}
+
+.gift .gift-slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gift .gift-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 2.4s ease-in-out;
+    will-change: opacity;
+}
+
+.gift .gift-slide.gift-active {
+    opacity: 1;
+}
+
+.gift .gift-slide-blur {
+    position: absolute;
+    inset: -48px;
+    background-position: center;
+    background-size: cover;
+    filter: blur(26px) brightness(0.5) saturate(1.2);
+}
+
+.gift .gift-slide-fit {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: saturate(1.1) contrast(1.05);
+}
+
+.gift .gift-slide.gift-active .gift-slide-blur {
+    animation: gift-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes gift-drift {
+    from { transform: scale(1) translate(0, 0); }
+    to   { transform: scale(1.08) translate(-1%, 1%); }
+}
+
+.gift .gift-wash {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(120% 90% at 50% 110%, rgba(6, 16, 31, 0.92) 0%, rgba(6, 16, 31, 0.35) 55%, transparent 100%),
+        linear-gradient(180deg, rgba(6, 16, 31, 0.85) 0%, rgba(6, 16, 31, 0.25) 30%, rgba(6, 16, 31, 0.35) 62%, rgba(4, 10, 20, 0.94) 100%);
+    pointer-events: none;
+}
+
+.gift .gift-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    opacity: 0.5;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- top bar ---------- */
+
+.gift .gift-topbar {
+    position: relative;
+    z-index: 3;
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px clamp(20px, 4vw, 56px);
+    font-size: clamp(11px, 1.1vw, 13px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dim);
+    border-bottom: 1px solid rgba(255, 199, 44, 0.22);
+    animation: gift-rise 0.9s ease both;
+}
+
+.gift .gift-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.gift .gift-tip {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.gift .gift-divider {
+    width: 34px;
+    height: 1px;
+    background: rgba(223, 232, 245, 0.3);
+    flex: none;
+}
+
+.gift .gift-topbar-right {
+    color: var(--ice);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ---------- main stage ---------- */
+
+.gift .gift-stage {
+    position: relative;
+    z-index: 3;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 clamp(20px, 4vw, 56px) clamp(18px, 3vh, 40px);
+}
+
+.gift .gift-tag {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(12px, 2.2vh, 24px);
+    padding: 7px 14px 7px 12px;
+    font-size: clamp(11px, 1.1vw, 13px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: rgba(6, 16, 31, 0.4);
+    border: 1px solid rgba(255, 199, 44, 0.45);
+    animation: gift-rise 0.9s 0.08s ease both;
+}
+
+.gift .gift-tag-icon {
+    font-size: 1.15em;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.gift .gift-tag-name {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.gift .gift-matchup {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: clamp(14px, 2.2vw, 30px);
+    row-gap: 8px;
+    animation: gift-rise 0.9s 0.15s ease both;
+}
+
+.gift .gift-team {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.4vw, 20px);
+}
+
+.gift .gift-team-logo {
+    display: block;
+    flex: none;
+    height: clamp(46px, 6.4vw, 96px);
+    width: auto;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
+}
+
+.gift .gift-team-mark {
+    width: clamp(46px, 6.4vw, 96px);
+}
+
+.gift .gift-team-mark text {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.gift .gift-team-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.gift .gift-team-city {
+    font-size: clamp(11px, 1.2vw, 15px);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--dim);
+    margin-bottom: 2px;
+}
+
+.gift .gift-team-name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 7.2vw, 108px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+
+.gift .gift-team-warriors .gift-team-name {
+    color: var(--gold);
+    text-shadow: 0 4px 30px rgba(255, 199, 44, 0.25);
+}
+
+.gift .gift-team-knicks .gift-team-name {
+    color: var(--ice);
+    -webkit-text-stroke: 1px rgba(245, 132, 38, 0.6);
+}
+
+.gift .gift-versus span {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(20px, 2.6vw, 38px);
+    text-transform: uppercase;
+    color: var(--dim);
+    border: 1px solid rgba(245, 132, 38, 0.5);
+    padding: 2px 12px 4px;
+}
+
+/* ---------- countdown ---------- */
+
+.gift .gift-clock {
+    display: flex;
+    align-items: flex-start;
+    margin-top: clamp(18px, 3.4vh, 42px);
+    animation: gift-rise 0.9s 0.3s ease both;
+}
+
+.gift .gift-unit .gift-value {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(64px, 12vw, 176px);
+    line-height: 1;
+    color: var(--ice);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    transition: color 0.6s ease;
+}
+
+.gift .gift-unit .gift-value span {
+    display: inline-block;
+}
+
+.gift .gift-unit .gift-value span.gift-tick {
+    animation: gift-flip 0.5s ease;
+}
+
+@keyframes gift-flip {
+    0%   { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0);    opacity: 1; }
+}
+
+.gift .gift-unit .gift-label {
+    font-size: clamp(10px, 1vw, 13px);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+}
+
+.gift .gift-colon {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(44px, 8vw, 120px);
+    line-height: 1.2;
+    color: rgba(255, 199, 44, 0.55);
+    padding: 0 clamp(8px, 1.6vw, 26px);
+    animation: gift-blink 2s step-end infinite;
+}
+
+@keyframes gift-blink {
+    50% { opacity: 0.25; }
+}
+
+.gift .gift-tagline {
+    margin-top: clamp(12px, 2vh, 22px);
+    font-size: clamp(12px, 1.2vw, 15px);
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--dim);
+    animation: gift-rise 0.9s 0.45s ease both;
+}
+
+.gift .gift-clock.gift-final .gift-unit .gift-value {
+    color: var(--gold);
+}
+
+/* ---------- bottom bar ---------- */
+
+.gift .gift-bottombar {
+    position: relative;
+    z-index: 3;
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px clamp(20px, 4vw, 56px) 20px;
+    border-top: 1px solid rgba(223, 232, 245, 0.14);
+    font-size: clamp(11px, 1.05vw, 13px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    animation: gift-rise 0.9s 0.6s ease both;
+}
+
+.gift .gift-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dim);
+    min-width: 0;
+}
+
+.gift .gift-caption-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gift .gift-caption-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex: none;
+    animation: gift-blink 2s step-end infinite;
+}
+
+.gift .gift-dots {
+    display: flex;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* The visible bar stays 22 x 3 like the original; the padding only makes it easier to hit. */
+.gift .gift-dots button {
+    flex: 0 1 22px;
+    min-width: 6px;
+    height: 17px;
+    padding: 7px 0;
+    background: rgba(223, 232, 245, 0.25);
+    background-clip: content-box;
+    transition: background-color 0.3s;
+}
+
+.gift .gift-dots button.gift-on {
+    background-color: var(--gold);
+}
+
+.gift .gift-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px clamp(16px, 1.9vw, 28px);
+    flex: none;
+    margin-left: auto;
+}
+
+.gift .gift-link {
+    color: var(--dim);
+    text-decoration: none;
+    line-height: 1.25;
+    border-bottom: 1px dotted rgba(223, 232, 245, 0.4);
+    white-space: nowrap;
+    flex: none;
+}
+
+.gift .gift-link:hover,
+.gift .gift-link[aria-expanded="true"] {
+    color: var(--gold);
+}
+
+.gift:not(.gift-has-slides) .gift-caption,
+.gift:not(.gift-has-slides) .gift-dots,
+.gift:not(.gift-has-slides) .gift-link-credits {
+    display: none;
+}
+
+/* ---------- panels (photo credits, guesses) ---------- */
+
+.gift .gift-panel {
+    position: fixed;
+    z-index: 10;
+    inset: auto clamp(20px, 4vw, 56px) var(--gift-panel-bottom) auto;
+    max-width: min(420px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
+    max-height: calc(100% - var(--gift-panel-bottom) - 16px);
+    background: rgba(6, 16, 31, 0.96);
+    border: 1px solid rgba(255, 199, 44, 0.35);
+    padding: 22px 26px;
+    display: none;
+    flex-direction: column;
+}
+
+.gift .gift-panel.gift-open {
+    display: flex;
+}
+
+.gift .gift-panel:focus {
+    outline: none;
+}
+
+.gift .gift-panel h2 {
+    flex: none;
+    font-family: var(--display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-right: 26px;
+}
+
+.gift .gift-panel ul,
+.gift .gift-panel ol {
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--dim);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 199, 44, 0.4) transparent;
+}
+
+.gift .gift-panel a {
+    color: var(--ice);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(223, 232, 245, 0.4);
+}
+
+.gift .gift-panel a:hover {
+    color: var(--gold);
+}
+
+.gift .gift-panel a:focus-visible {
+    outline-offset: 2px;
+}
+
+.gift .gift-panel-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    color: var(--dim);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.gift .gift-panel-close:hover {
+    color: var(--gold);
+}
+
+.gift .gift-panel-close:focus-visible {
+    outline-offset: -2px;
+}
+
+.gift .gift-panel-guesses {
+    width: 460px;
+    max-width: min(460px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
+}
+
+.gift .gift-guess-summary {
+    flex: none;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--dim);
+    margin-bottom: 12px;
+}
+
+.gift .gift-panel-guesses ol {
+    line-height: 1.4;
+    padding-right: 8px;
+    margin-right: -8px;
+}
+
+.gift .gift-guess {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-top: 1px solid rgba(223, 232, 245, 0.1);
+}
+
+.gift .gift-guess-number {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 199, 44, 0.7);
+}
+
+.gift .gift-guess-text {
+    font-size: 14px;
+    color: var(--ice);
+    overflow-wrap: anywhere;
+}
+
+.gift .gift-guess-text::before {
+    content: "\201C";
+}
+
+.gift .gift-guess-text::after {
+    content: "\201D";
+}
+
+.gift .gift-guess-earlier {
+    padding: 9px 0;
+    border-top: 1px solid rgba(223, 232, 245, 0.1);
+    font-style: italic;
+}
+
+.gift .gift-verdict {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 3px 8px 3px 6px;
+    border: 1px solid rgba(223, 232, 245, 0.22);
+    color: var(--dim);
+}
+
+.gift .gift-verdict-close {
+    color: var(--knicks-orange);
+    border-color: rgba(245, 132, 38, 0.6);
+}
+
+.gift .gift-verdict-warm {
+    color: var(--gold);
+    border-color: rgba(255, 199, 44, 0.4);
+}
+
+@keyframes gift-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gift-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Lets the returned playEntrance() restart the staggered rise. */
+.gift.gift-entrance-reset .gift-topbar,
+.gift.gift-entrance-reset .gift-tag,
+.gift.gift-entrance-reset .gift-matchup,
+.gift.gift-entrance-reset .gift-clock,
+.gift.gift-entrance-reset .gift-tagline,
+.gift.gift-entrance-reset .gift-bottombar {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gift .gift-backdrop::before,
+    .gift .gift-slide.gift-active .gift-slide-blur,
+    .gift .gift-colon,
+    .gift .gift-caption-dot,
+    .gift .gift-unit .gift-value span.gift-tick {
+        animation: none;
+    }
+
+    .gift .gift-topbar,
+    .gift .gift-tag,
+    .gift .gift-matchup,
+    .gift .gift-clock,
+    .gift .gift-tagline,
+    .gift .gift-bottombar {
+        animation-name: gift-fade;
+    }
+}
+
+/* ---------- medium widths: the bottom bar wraps before anything gets squeezed ---------- */
+
+@media only screen and (max-width: 1280px) {
+    .gift .gift-bottombar {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .gift .gift-caption {
+        flex: 1 1 220px;
+    }
+
+    .gift .gift-dots {
+        order: -1;
+        flex: none;
+        width: 100%;
+    }
+
+    .gift .gift-dots button {
+        flex: 1;
+    }
+
+    .gift .gift-links {
+        flex: 0 1 auto;
+    }
+}
+
+@media only screen and (max-width: 900px) {
+    .gift .gift-caption {
+        flex: 1 1 100%;
+    }
+
+    .gift.gift-has-slides .gift-links {
+        flex: 1 1 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+}
+
+/* ---------- short landscape screens: scroll instead of clipping ---------- */
+
+@media only screen and (min-width: 721px) and (max-height: 560px) {
+    .gift {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .gift .gift-topbar {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .gift .gift-stage {
+        padding-top: 14px;
+    }
+
+    .gift .gift-team-logo {
+        height: clamp(40px, 13vh, 64px);
+    }
+
+    .gift .gift-team-mark {
+        width: clamp(40px, 13vh, 64px);
+    }
+
+    .gift .gift-team-name {
+        font-size: clamp(36px, 14vh, 72px);
+    }
+
+    .gift .gift-unit .gift-value {
+        font-size: clamp(56px, 24vh, 124px);
+    }
+
+    .gift .gift-colon {
+        font-size: clamp(38px, 16vh, 84px);
+    }
+
+    .gift .gift-clock {
+        margin-top: 12px;
+    }
+
+    .gift .gift-bottombar {
+        padding-top: 10px;
+        padding-bottom: 12px;
+    }
+}
+
+/* ---------- small screens ---------- */
+
+@media only screen and (max-width: 720px) {
+    .gift {
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .gift .gift-topbar {
+        padding: 14px 18px;
+        letter-spacing: 0.16em;
+    }
+
+    .gift .gift-topbar-left span:last-child,
+    .gift .gift-divider {
+        display: none;
+    }
+
+    .gift .gift-stage {
+        justify-content: center;
+        padding: 18px;
+    }
+
+    .gift .gift-tag {
+        margin-bottom: 16px;
+        letter-spacing: 0.16em;
+        font-size: 11px;
+    }
+
+    .gift .gift-matchup {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 10px;
+    }
+
+    .gift .gift-team {
+        gap: 12px;
+    }
+
+    .gift .gift-team-logo {
+        height: 52px;
+    }
+
+    .gift .gift-team-mark {
+        width: 52px;
+    }
+
+    .gift .gift-team-name {
+        font-size: clamp(34px, 12vw, 56px);
+    }
+
+    .gift .gift-versus span {
+        border: none;
+        padding: 0;
+        font-size: 20px;
+        color: var(--knicks-orange);
+    }
+
+    .gift .gift-clock {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 10px;
+        margin-top: 26px;
+    }
+
+    .gift .gift-colon {
+        display: none;
+    }
+
+    .gift .gift-unit .gift-value {
+        font-size: clamp(64px, 24vw, 110px);
+    }
+
+    .gift .gift-unit .gift-label {
+        margin-top: 2px;
+    }
+
+    .gift .gift-tagline {
+        margin-top: 18px;
+        font-size: 11px;
+    }
+
+    .gift .gift-bottombar {
+        padding: 12px 18px 16px;
+    }
+
+    .gift .gift-links {
+        flex: 1 1 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+
+    .gift .gift-panel,
+    .gift .gift-panel-guesses {
+        inset: auto 16px var(--gift-panel-bottom) 16px;
+        width: auto;
+        max-width: none;
+        padding: 20px 20px 18px;
+    }
+}
+
+@media only screen and (max-width: 720px) and (max-height: 700px) {
+    .gift .gift-topbar {
+        padding-top: 11px;
+        padding-bottom: 11px;
+    }
+
+    .gift .gift-stage {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .gift .gift-tag {
+        margin-bottom: 12px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .gift .gift-matchup {
+        row-gap: 4px;
+    }
+
+    .gift .gift-team-logo {
+        height: 44px;
+    }
+
+    .gift .gift-team-mark {
+        width: 44px;
+    }
+
+    .gift .gift-clock {
+        row-gap: 8px;
+        margin-top: 16px;
+    }
+
+    .gift .gift-unit .gift-value {
+        font-size: clamp(56px, 21vw, 92px);
+    }
+
+    .gift .gift-tagline {
+        margin-top: 12px;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    .gift .gift-topbar {
+        letter-spacing: 0.1em;
+        gap: 10px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .gift .gift-guess {
+        grid-template-columns: 26px minmax(0, 1fr);
+        padding: 7px 0 8px;
+    }
+
+    .gift .gift-verdict {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 4px;
+    }
+}
