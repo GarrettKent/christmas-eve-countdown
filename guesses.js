@@ -70,7 +70,7 @@
                 "volvo", "range rover", "vehicle", "camper", "rv", "tractor", "limo", "limousine", "buick"
             ],
             lines: [
-                ["laugh", "A car! Ha! Oh, you're serious. That's even funnier."],
+                ["laugh", "Something with an engine! Ha! Oh, you're serious. That's even funnier."],
                 ["laugh", "Hahaha. I've seen the budget. The budget does not have wheels."],
                 ["no", "No. If I had keys to anything, I'd be doing donuts in the driveway right now."],
                 ["mock", "Did you see a giant red bow in the driveway? No? There's your answer."],
@@ -87,7 +87,7 @@
                 "rolex", "sparkly", "shiny", "bling", "anklet", "cartier"
             ],
             lines: [
-                ["mock", "Diamonds? I admire the confidence. That's the only thing I'm admiring."],
+                ["mock", "Something that sparkles? I admire the confidence. That's the only thing I'm admiring."],
                 ["no", "Nothing sparkly. The only thing shining around here is my personality."],
                 ["laugh", "Ha! You were listening for a tiny velvet box, weren't you. No."],
                 ["mock", "Jewelry. Classic guess. Classic wrong guess."],
@@ -104,7 +104,7 @@
                 "store credit", "cold hard cash", "a wad of cash", "piggy bank"
             ],
             lines: [
-                ["no", "Cash? This is a gift, not an allowance. No."],
+                ["no", "Money? This is a gift, not an allowance. No."],
                 ["mock", "All this mystery to guard an envelope? Give them some credit. Not store credit. Credit."],
                 ["laugh", "Ha! If I knew where the money was, do you think I'd still be working gift security?"],
                 ["mock", "Nothing says 'I thought about you for eleven seconds' like money. So, no."],
@@ -177,7 +177,7 @@
                 "ring doorbell", "doorbell", "charger"
             ],
             lines: [
-                ["no", "Not a screen. You're staring at one right now, and look how that's going."],
+                ["no", "Not a gadget. You're staring at a screen right now, and look how that's going."],
                 ["laugh", "Ha! No. If it had a battery, I'd have heard it by now. Have you seen these ears?"],
                 ["mock", "A gadget. So it can ask you to update it every eleven days? You deserve better."],
                 ["no", "Nope. Nothing that needs charging, pairing, syncing, or a new password."],
@@ -194,8 +194,8 @@
                 "nail polish", "shampoo", "body butter", "scented", "smelly", "loofah"
             ],
             lines: [
-                ["mock", "A candle. The official gift of 'I panicked at the checkout.' No."],
-                ["laugh", "Ha! How many candles do you already own? Don't count. We both know."],
+                ["mock", "Candles and lotions. The official gifts of 'I panicked at the checkout.' No."],
+                ["laugh", "Ha! Your bathroom cabinet is already a candle-and-lotion museum. No."],
                 ["no", "No. Nothing scented. Not vanilla, not lavender, not 'Winter Cabin Memories.'"],
                 ["mock", "Lotion and candles are for a coworker whose name you drew out of a hat. You rank higher."],
                 ["no", "Nope. If it smelled like anything, my nose would know. It's forty percent of my face."],
@@ -355,7 +355,7 @@
                 "dollywood", "roller coaster", "cedar point", "water park", "sea world", "seaworld", "busch gardens"
             ],
             lines: [
-                ["no", "Disney? No. No mouse ears. Not even the sparkly ones."],
+                ["no", "Rides and mouse ears? No. Not even the sparkly ears."],
                 ["laugh", "Ha! You, in a two-hour line for a teacup ride? I'd pay to see it. But no."],
                 ["mock", "The happiest place on earth is wherever I am. And no, it's not a theme park."],
                 ["no", "No theme park. The only ride here is the emotional one you're on right now."],
@@ -452,7 +452,7 @@
                 "karaoke", "choir", "piano lessons"
             ],
             lines: [
-                ["no", "A concert? No. The only one performing here is me, and I'm fantastic."],
+                ["no", "A show? No. The only one performing here is me, and I'm fantastic."],
                 ["laugh", "Ha! You'd sing along louder than the band. Tempting. But no."],
                 ["mock", "You want to belt out lyrics in a crowd? You can do that in the kitchen. And you do."],
                 ["no", "No. No encore, no opening act, no forty-dollar tour shirt."],
@@ -470,7 +470,7 @@
                 "talk show"
             ],
             lines: [
-                ["laugh", "Ha! A subscription. The gift that keeps on billing. No."],
+                ["laugh", "Ha! Something with a monthly fee? The gift that keeps on billing. No."],
                 ["no", "No. Nothing that renews automatically or asks 'are you still watching?'"],
                 ["mock", "Something to watch? You have me. I'm free, and I never buffer."],
                 ["no", "Nope. No remote, no login, no free trial that quietly becomes a bill."],
@@ -623,20 +623,19 @@
                 "something you made", "travel mug", "tumbler", "stanley cup tumbler", "stanley"
             ],
             lines: [
-                ["mock", "Another photo? You've covered every wall. There are no walls left, {name}."],
+                ["mock", "Something for the wall? You've covered every wall. There are no walls left, {name}."],
                 ["no", "No. Nobody made you macaroni art this year. They've grown up. Allegedly."],
-                ["laugh", "Ha! A 'World's Best Mom' mug? You already own four. Deserved. But no."],
+                ["laugh", "Ha! Like the 'World's Best Mom' mug? You already own four. Deserved. But no."],
                 ["no", "Nope. Nothing to hang, frame, or stick on the fridge."],
-                ["mock", "Something handmade? You've seen their handwriting. Be glad it's a no."]
+                ["mock", "Something sentimental? You've seen their handwriting. Be glad it's a no."]
             ]
         },
         {
             id: "accessories",
             words: [
                 "purse", "handbag", "coach bag", "coach purse", "louis vuitton", "gucci", "kate spade",
-                "michael kors", "wallet", "tote", "tote bag", "sunglasses", "umbrella", "designer bag", "new purse",
-                "clutch", "reading glasses", "keychain", "vera bradley", "prada", "chanel", "fanny pack",
-                "crossbody"
+                "michael kors", "wallet", "tote", "tote bag", "designer bag", "new purse", "clutch", "vera bradley",
+                "prada", "chanel", "fanny pack", "crossbody"
             ],
             lines: [
                 ["no", "No. You have a perfectly good one with nine crumpled receipts and a mint in it."],
@@ -711,23 +710,37 @@
             beatsThings: true,
             words: [
                 "im your mother", "i am your mother", "your mother", "im your mom", "i am your mom", "im the mom",
-                "grounded", "ill pay you", "i will pay you", "pay you", "bribe", "ill give you", "ill bake you",
-                "no dinner", "no cookies for you", "out of the will", "i brought you into this world",
+                "grounded", "no dinner", "no cookies for you", "out of the will", "i brought you into this world",
                 "because i said so", "young man", "i gave birth", "tell your mother", "i raised you",
                 "do as youre told", "dont make me", "or else", "ill tell santa", "coal for you", "in trouble",
                 "i demand", "i command", "this instant", "mister", "im warning you", "last chance", "i order you",
-                "count to three", "dont test me", "wait until", "ill call santa", "youre in trouble",
-                "name your price", "how much do you want", "i insist"
+                "count to three", "dont test me", "wait until", "ill call santa", "youre in trouble", "i insist"
             ],
             lines: [
                 ["mock", "You can't ground me. I live in a website."],
                 ["laugh", "Ha! Pulling rank. That works on your kids. I'm an elf. In December, I outrank you."],
-                ["mock", "Are you bribing a security professional? ...How many cookies? No. NO. I'm incorruptible."],
-                ["mock", "Threat noted and filed under 'adorable.'"],
+                ["mock", "Noted, and filed under 'adorable.'"],
                 ["mock", "You're somebody's mother. Not mine. Mine is named Tinsel, and she'd tell you to wait, too."],
                 ["laugh", "Ha! 'Because I said so' has no power here. I checked my contract."],
                 ["mock", "I've been threatened by reindeer. You don't scare me. Okay, a little. Still not telling."],
                 ["mock", "The mom voice. Through a keyboard. Impressive. Ineffective, but impressive."]
+            ]
+        },
+        {
+            id: "bribes",
+            beatsThings: true,
+            words: [
+                "ill pay you", "i will pay you", "pay you", "bribe", "ill give you", "i will give you",
+                "ill bake you", "name your price", "how much do you want", "ill make it worth", "what will it take",
+                "cookies for you", "ill make you cookies", "bake you cookies", "ill tip you",
+                "a little something for you", "make a deal", "lets make a deal", "whats your price"
+            ],
+            lines: [
+                ["mock", "Are you bribing a security professional? ...How many cookies? No. NO. I'm incorruptible."],
+                ["laugh", "Ha! I can't be bought. I can be rented, but not for this."],
+                ["mock", "Keep your money. Watching you squirm is payment enough."],
+                ["mock", "Bribery is a naughty-list offense. I'm writing it down. In pen."],
+                ["laugh", "Tempting. Double it. ...Kidding. Triple it. ...Still kidding. Not telling."]
             ]
         },
         {
@@ -819,20 +832,34 @@
         {
             id: "technicallyright",
             words: [
-                "surprise", "gift", "present", "a secret", "secret", "mystery", "wrapped", "a thing", "stuff",
-                "an object", "an item", "goodies", "treat", "christmas gift", "christmas present", "my present",
-                "my gift", "a box", "fun", "exciting", "excitement", "thrill", "amazing", "awesome", "wonderful",
-                "special", "perfect", "great", "good", "nice", "the best", "best", "fantastic", "incredible",
-                "thoughtful", "lovely", "cool", "magical", "unforgettable", "priceless", "a good one",
-                "the best gift ever"
+                "surprise", "gift", "present", "a secret", "secret", "mystery", "a thing", "stuff", "an object",
+                "an item", "goodies", "treat", "christmas gift", "christmas present", "my present", "my gift",
+                "a box"
             ],
             lines: [
                 ["mock", "Technically correct. Completely useless. Well done."],
-                ["laugh", "Ha! A gift. For Christmas. Sharp detective work, {name}."],
+                ["laugh", "Ha! So it's a present. At Christmas. Sharp detective work, {name}."],
                 ["mock", "Yes. It is that. You've cracked the case wide shut."],
                 ["mock", "Correct! And it tells you exactly nothing. Next."],
                 ["laugh", "Oh, you think you're clever. I'm the clever one. It says so on my badge."],
                 ["mock", "I'll allow it, on a technicality. The judges award you zero points."]
+            ]
+        },
+        {
+            id: "adjectives",
+            words: [
+                "fun", "exciting", "excitement", "thrill", "amazing", "awesome", "wonderful", "special", "perfect",
+                "great", "good", "nice", "the best", "best", "fantastic", "incredible", "thoughtful", "lovely",
+                "cool", "magical", "unforgettable", "priceless", "a good one", "beautiful", "pretty", "useful",
+                "practical", "fancy", "cute", "sweet", "meaningful", "something nice", "impressive", "epic",
+                "the best gift ever"
+            ],
+            lines: [
+                ["mock", "That's an adjective, not a guess. I need a noun."],
+                ["laugh", "Ha! Describing it nicely won't make me name it."],
+                ["mock", "Complimenting the gift now? It can't hear you. I can. Still no hints."],
+                ["maybe", "I'd hope so. Somebody put real thought into it. That's all I'll say."],
+                ["mock", "Sure, let's go with that. You've narrowed it down to every nice thing on earth."]
             ]
         },
         {
@@ -910,9 +937,9 @@
             lines: [
                 ["mock", "That's the most honest thing anyone has typed in this box."],
                 ["laugh", "Ha! Giving up already? The countdown and I have all the time in the world."],
-                ["mock", "'I don't know' is not a guess. It is, however, accurate."],
+                ["mock", "That's not a guess. It is, however, accurate."],
                 ["mock", "Not knowing is the whole point, {name}. You're doing great at it."],
-                ["mock", "No idea? Good. That's exactly what they're paying me for."],
+                ["mock", "Stumped? Good. That's exactly what they're paying me for."],
                 ["laugh", "Quitters don't get hints. Non-quitters also don't get hints. But still."]
             ]
         },
