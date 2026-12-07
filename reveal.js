@@ -5,7 +5,7 @@
 
 (function () {
     const cityPhoto = 'images/skyline.jpg';
-    const arenaPhoto = 'images/msg.jpg';
+    const arenaPhoto = 'images/msg-court.jpg';
 
     const warriorsColors = ['#ffc72c', '#1d428a', '#ffe08a', '#ffffff'];
     const knicksColors = ['#f58426', '#006bb4', '#ffb46b', '#ffffff'];
